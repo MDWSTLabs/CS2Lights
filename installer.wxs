@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="CS2 Lights" Manufacturer="MDWST Labs" Version="1.2.4" Language="1033"
+           UpgradeCode="9D30D9F2-2B9F-4F7C-82E4-D1A954FAD2E6">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"/>
+    <MajorUpgrade DowngradeErrorMessage="A newer version of CS2 Lights is already installed."/>
+    <Media Id="1" Cabinet="app.cab" EmbedCab="yes"/>
+    <Icon Id="app.ico" SourceFile="ui/app.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="app.ico"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="CS2 Lights">
+            <Component Id="App" Guid="*" Win64="yes">
+              <File Id="Exe" Name="CS2Lights.exe" Source="dist/CS2Lights.exe" KeyPath="yes"/>
+              <Shortcut Id="MenuShortcut" Directory="ProgramMenuFolder" Name="CS2 Lights" Target="[INSTALLDIR]CS2Lights.exe" WorkingDirectory="INSTALLDIR"/>
+              <Shortcut Id="DeskShortcut" Directory="DesktopFolder" Name="CS2 Lights" Target="[INSTALLDIR]CS2Lights.exe" WorkingDirectory="INSTALLDIR"/>
+              <RemoveFolder Id="RemoveInstallDir" On="uninstall"/>
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="DesktopFolder"/>
+    </Directory>
+    <Feature Id="Main" Level="1"><ComponentRef Id="App"/></Feature>
+  </Product>
+</Wix>

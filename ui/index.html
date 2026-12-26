@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CS2 Lights</title>
+<style>
+@font-face{font-family:Saira;font-weight:500;src:url(data:font/woff2;base64,__F500__)}
+@font-face{font-family:Saira;font-weight:700;src:url(data:font/woff2;base64,__F700__)}
+@font-face{font-family:Saira;font-weight:800;src:url(data:font/woff2;base64,__F800__)}
+:root{--bg:#0f141c;--panel:#1a2230ee;--line:#32405a;--text:#e8e6df;--dim:#8d99ad;--gold:#e8a23a;--ct:#5d9bd5}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Saira,sans-serif;font-weight:500;color:var(--text);height:100vh;overflow:hidden;user-select:none;
+ background:radial-gradient(ellipse at 80% 0%,#2a3a55 0,transparent 55%),radial-gradient(ellipse at 0% 100%,#4a3418 0,transparent 50%),var(--bg);
+ display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:16px;padding:14px 28px;border-bottom:1px solid var(--line);background:#0b0f16aa}
+h1{font-weight:800;font-size:26px;letter-spacing:4px;text-transform:uppercase}
+h1 b{color:var(--gold)}
+.status{margin-left:auto;display:flex;gap:18px;font-size:14px;text-transform:uppercase;letter-spacing:1px;color:var(--dim)}
+.status i{display:inline-block;width:8px;height:8px;background:#5a6478;margin-right:6px;transform:rotate(45deg)}
+.status .ok i{background:#7ac74f}.status .warn i{background:var(--gold)}
+#strip{height:8px;background:#000;transition:background .08s;flex:none}
+main{flex:1;overflow:auto;padding:16px 28px 22px}
+.page{display:none}.page.on{display:block}
+button,select,input{font-family:inherit;color:var(--text);font-size:16px}
+button{cursor:pointer;background:#253047;border:0;border-left:3px solid var(--line);padding:9px 20px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
+button:hover{background:#31405e;border-left-color:var(--gold)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button.primary{background:var(--gold);color:#14100a;border-left-color:#fff6}
+button.primary:hover{background:#ffba52}
+button.sel{background:#3b4d70;border-left-color:var(--gold)}
+#home nav{display:flex;flex-direction:column;gap:12px;width:400px}
+#home nav button{font-size:30px;font-weight:800;letter-spacing:6px;text-align:left;padding:18px 30px;
+ clip-path:polygon(0 0,100% 0,100% 68%,94% 100%,0 100%);border-left-width:5px;background:var(--panel)}
+#home nav button:hover{background:#33425f;color:var(--gold)}
+#home nav small{display:block;font-size:13px;letter-spacing:1.5px;color:var(--dim);font-weight:500}
+.top{display:flex;align-items:center;gap:16px;margin-bottom:16px}
+h2{font-weight:800;font-size:28px;letter-spacing:4px;text-transform:uppercase;color:var(--gold)}
+.card{background:var(--panel);border-top:2px solid var(--line);padding:9px 18px;margin-bottom:7px}
+#program .top{margin-bottom:10px}
+.actions{position:sticky;bottom:-22px;background:var(--bg);padding:10px 0;margin-bottom:-22px}
+.row{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+.row h3{width:128px;text-transform:uppercase;letter-spacing:2px;font-size:19px}
+label{display:flex;flex-direction:column;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--dim);gap:3px}
+select,input[type=number]{background:#0f141c;border:1px solid var(--line);padding:4px 8px;height:34px}
+input[type=number]{width:72px}
+input[type=color]{width:46px;height:34px;background:none;border:1px solid var(--line);padding:2px}
+input[type=range]{width:104px;accent-color:var(--gold);height:34px}
+.swatches{display:flex;gap:8px}
+.swatches button{width:36px;height:36px;padding:0;border:3px solid transparent;transform:skewX(-8deg)}
+.swatches button.sel{border-color:#fff}
+.big{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin:14px 0}
+.big button{grid-column:span 3;font-size:24px;font-weight:800;padding:26px 6px;letter-spacing:3px}
+.big button.primary{grid-column:span 4}
+#preview{height:96px;background:#000;border:1px solid var(--line);transition:background .08s}
+.device{display:flex;align-items:center;gap:14px;background:#111824;padding:8px 14px;margin-top:6px}
+.device span{color:var(--dim);font-size:14px}.device button{margin-left:auto}
+.tag{color:var(--gold)!important;text-transform:uppercase;letter-spacing:1px}
+.hero{display:flex;align-items:center;justify-content:center;gap:56px;margin-top:6px}
+#home nav{margin:0}
+.hero img{width:300px}
+footer{display:flex;align-items:center;gap:10px;padding:7px 28px;border-top:1px solid var(--line);background:#07060b;font-size:14px;letter-spacing:1.5px;text-transform:uppercase;color:var(--dim)}
+footer img{height:28px}footer b{color:#8b7cf0}
+footer button{display:flex;align-items:center;gap:8px;text-transform:none;letter-spacing:.5px;font-size:14px;padding:5px 12px;border-left-color:#5560ee}
+footer button:first-of-type{margin-left:auto}
+footer svg{width:18px;height:18px;fill:currentColor}
+#msg{padding:8px 28px;border-top:1px solid var(--line);font-size:14px;color:var(--dim);min-height:38px;background:#0b0f16aa}
+.note{color:var(--dim);font-size:14px}
+</style>
+</head>
+<body>
+<header>
+ <h1>CS2 <b>Lights</b></h1>
+ <div class="status"><span id="sStrip"><i></i><em>Strip</em></span><span id="sGame"><i></i><em>Game</em></span></div>
+</header>
+<div id="strip"></div>
+<main>
+ <section class="page on" id="home">
+  <div class="hero">
+  <nav>
+   <button data-go="program">Program<small>Choose what the lights do</small></button>
+   <button data-go="test">Test<small>Try effects without the game</small></button>
+   <button data-go="pair">Pair<small>Connect your LED strip</small></button>
+   <button id="exit">Exit<small>Lights off and close</small></button>
+  </nav>
+  <img src="data:image/png;base64,__LOGO__" alt="CSL">
+  </div>
+ </section>
+
+ <section class="page" id="program">
+  <div class="top"><button data-go="home">&#9664; Back</button><h2>Program</h2></div>
+  <div class="card row"><h3>Player</h3><div class="swatches" id="players"></div><span class="note">Match this to your in-game color.</span></div>
+  <div id="looks"></div>
+  <div class="row actions">
+   <button class="primary" id="save">Save</button>
+   <button id="reset">Restore defaults</button>
+   <button id="install">Install CS2 game config</button>
+   <span class="note" id="saved"></span>
+  </div>
+ </section>
+
+ <section class="page" id="test">
+  <div class="top"><button data-go="home">&#9664; Back</button><h2>Test</h2></div>
+  <div id="preview"></div>
+  <div class="big">
+   <button class="primary" data-fx="mvp">MVP</button>
+   <button class="primary" data-fx="roundwin">Round win</button>
+   <button class="primary" data-fx="kill">Kill</button>
+   <button data-fx="alive">Live</button>
+   <button data-fx="dead">Dead</button>
+   <button data-fx="countdown">Countdown</button>
+   <button data-fx="menu">Menu</button>
+  </div>
+  <div class="row"><button data-fx="off">Lights off</button><span class="note">The bar above shows what the strip is being told to do. Tests use your saved settings.</span></div>
+ </section>
+
+ <section class="page" id="pair">
+  <div class="top"><button data-go="home">&#9664; Back</button><h2>Pair</h2></div>
+  <div class="card"><div class="row"><h3>Radio</h3><span id="bt">Not checked yet</span></div></div>
+  <div class="card"><div class="row"><h3>Strip</h3><span id="paired">None paired</span><button id="forget">Forget</button></div></div>
+  <div class="card">
+   <div class="row"><button class="primary" id="scan">Scan for strips</button><span class="note">Turn the strip on and close the Lotus Lamp X phone app.</span></div>
+   <div id="devices"></div>
+  </div>
+ </section>
+</main>
+<div id="msg"></div>
+<footer>
+ <img src="data:image/png;base64,__MARK__" alt=""><span>Created by <b>MDWST Labs</b></span>
+ <button data-link="instagram" aria-label="MDWST Labs on Instagram">__IG__ @mdwstlabs</button>
+ <button data-link="github" aria-label="MDWST Labs on GitHub">__GH__ MDWSTLabs</button>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const HEX = {yellow:'#ffdc00',purple:'#a000ff',green:'#00ff3c',blue:'#005aff',orange:'#ff5a00'};
+const NAMES = {menu:'Menu',countdown:'Countdown',alive:'Alive',dead:'Dead',kill:'Kill',roundwin:'Round win',mvp:'MVP'};
+const TIMED = ['kill','roundwin','mvp'];
+let player = 'blue', current = 'home', last = null, listKey = '';
+
+function show(page){
+  if (current === 'test' && page !== 'test') stopTest();
+  current = page;
+  $$('.page').forEach(p => p.classList.toggle('on', p.id === page));
+  if (page === 'program') loadForm();
+  if (page === 'pair' && last && !last.scanning && last.link !== 'connecting') scanDevices();
+}
+$$('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+$('#exit').onclick = () => exitApp();
+$$('[data-link]').forEach(b => b.onclick = () => openLink(b.dataset.link));
+
+function pickPlayer(name){
+  player = name;
+  $$('#players button').forEach(b => b.classList.toggle('sel', b.title === name));
+}
+for (const [name, hex] of Object.entries(HEX)) {
+  const b = document.createElement('button');
+  b.title = name; b.style.background = hex; b.setAttribute('aria-label', name); b.onclick = () => pickPlayer(name);
+  $('#players').append(b);
+}
+
+function buildRows(){
+  $('#looks').innerHTML = Object.entries(NAMES).map(([id, title]) => `
+ <div class="card row" data-look="${id}">
+  <h3>${title}</h3>
+  <label>Effect<select class="effect"><option value="solid">Solid</option><option value="strobe">Strobe</option><option value="pulse">Fade pulse</option><option value="rainbow">Rainbow fade</option><option value="off">Off</option></select></label>
+  <label>Color<select class="mode"><option value="player">Player color</option><option value="custom">Custom</option></select></label>
+  <label>Custom<input type="color" class="color"></label>
+  <label><span>Brightness <output></output></span><input type="range" class="bright" min="5" max="100" step="5"></label>
+  <label>Speed /sec<input type="number" class="speed" min="0.05" max="8" step="0.05"></label>
+  ${TIMED.includes(id) ? '<label>Seconds<input type="number" class="secs" min="0.5" max="30" step="0.1"></label>' : ''}
+ </div>`).join('');
+  $$('[data-look]').forEach(r => r.oninput = () => syncRow(r));
+}
+
+function syncRow(row){
+  const fx = row.querySelector('.effect').value;
+  const own = fx === 'rainbow' || fx === 'off';
+  row.querySelector('.mode').disabled = own;
+  row.querySelector('.color').disabled = own || row.querySelector('.mode').value === 'player';
+  row.querySelector('.speed').disabled = fx === 'solid' || fx === 'off';
+  row.querySelector('output').textContent = row.querySelector('.bright').value + '%';
+}
+
+async function loadForm(){
+  const c = (await getState()).config;
+  buildRows();
+  pickPlayer(c.playerColor);
+  $$('[data-look]').forEach(r => {
+    const l = c.looks[r.dataset.look];
+    r.querySelector('.effect').value = l.effect;
+    r.querySelector('.mode').value = l.color === 'player' ? 'player' : 'custom';
+    r.querySelector('.color').value = l.color === 'player' ? HEX[c.playerColor] : l.color;
+    r.querySelector('.bright').value = l.brightness;
+    r.querySelector('.speed').value = l.speed;
+    const s = r.querySelector('.secs'); if (s) s.value = l.seconds;
+    syncRow(r);
+  });
+  $('#saved').textContent = '';
+}
+
+$('#save').onclick = async () => {
+  const looks = {};
+  $$('[data-look]').forEach(r => {
+    const v = s => r.querySelector(s);
+    looks[r.dataset.look] = {
+      effect: v('.effect').value,
+      color: v('.mode').value === 'player' ? 'player' : v('.color').value,
+      brightness: Number(v('.bright').value),
+      speed: Number(v('.speed').value) || 1,
+      seconds: v('.secs') ? Number(v('.secs').value) || 1 : 0,
+    };
+  });
+  try { await saveSettings(player, looks); await loadForm(); $('#saved').textContent = 'Saved'; }
+  catch (e) { $('#saved').textContent = 'Could not save: ' + e; }
+};
+$('#reset').onclick = async () => { await resetSettings(); await loadForm(); $('#saved').textContent = 'Defaults restored'; };
+$('#install').onclick = async () => {
+  try { await installConfig(); $('#saved').textContent = 'Installed. Restart CS2.'; }
+  catch (e) { $('#saved').textContent = String(e); }
+};
+
+$$('[data-fx]').forEach(b => b.onclick = () => testEffect(b.dataset.fx));
+$('#scan').onclick = () => scanDevices();
+$('#forget').onclick = () => forgetDevice();
+
+function renderDevices(s){
+  const key = JSON.stringify([s.devices.map(d => [d.address, d.name, d.likely]), s.scanning, s.link]);
+  if (key === listKey) return;
+  listKey = key;
+  const box = $('#devices');
+  box.replaceChildren();
+  for (const d of s.devices.filter(d => d.name)) {
+    const row = document.createElement('div'); row.className = 'device';
+    const add = (tag, text, cls) => { const el = document.createElement(tag); el.textContent = text; if (cls) el.className = cls; row.append(el); return el; };
+    add('b', d.name); add('span', d.address);
+    if (d.likely) add('span', 'Looks like a strip', 'tag');
+    const b = add('button', 'Pair');
+    b.disabled = s.scanning || s.link === 'connecting';
+    b.onclick = () => pairDevice(d.address, d.name);
+    box.append(row);
+  }
+}
+
+function flag(el, cls, text){ el.className = cls; el.querySelector('em').textContent = text; }
+
+async function poll(){
+  try {
+    const s = last = await getState();
+    const color = `rgb(${s.frame.join(',')})`;
+    $('#strip').style.background = $('#preview').style.background = color;
+    const linkText = {none:'Strip not paired',connecting:'Strip connecting',connected:'Strip connected',lost:'Strip disconnected'}[s.link];
+    flag($('#sStrip'), s.link === 'connected' ? 'ok' : s.link === 'none' ? '' : 'warn', linkText);
+    flag($('#sGame'), s.game ? 'ok' : '', s.game ? 'CS2 linked' : 'Waiting for CS2');
+    $('#bt').textContent = s.scanning ? 'Scanning...' : {unknown:'Not checked yet',on:'Bluetooth is on',off:'Bluetooth is off or unavailable'}[s.bluetooth];
+    $('#paired').textContent = s.config.address ? `${s.config.deviceName || 'Strip'} (${s.config.address}) - ${s.link}` : 'None paired';
+    $('#scan').disabled = s.scanning || s.link === 'connecting';
+    $$('[data-fx=menu],[data-fx=countdown],[data-fx=alive],[data-fx=dead]').forEach(b => b.classList.toggle('sel', b.dataset.fx === s.base));
+    $('#msg').textContent = s.message;
+    renderDevices(s);
+  } finally { setTimeout(poll, 100); }
+}
+poll();
+</script>
+</body>
+</html>

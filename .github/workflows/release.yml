@@ -1,0 +1,25 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: sudo apt-get update && sudo apt-get install -y wixl
+      - run: go test ./...
+      - run: GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o dist/CS2Lights.exe .
+      - run: wixl -a x64 -o dist/CS2Lights-Setup.msi installer.wxs
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="v$(grep -oP 'Manufacturer="MDWST Labs" Version="\K[0-9.]+' installer.wxs)"
+          gh release create "$v" dist/CS2Lights-Setup.msi dist/CS2Lights.exe --target "$GITHUB_SHA" --title "CS2 Lights $v" --generate-notes
