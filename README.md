@@ -24,7 +24,7 @@ Every effect can be changed in **Program** and tried without the game in **Test*
 ## You need
 
 - Windows 10 or 11 with Bluetooth
-- An ELK-BLEDOM style Bluetooth LED strip (the kind controlled by the LotusLamp X app)
+- ELK-BLEDOM/ACL2503 Generic Bluetooth Controlled LED Strip
 - Counter-Strike 2 on Steam
 
 ## Setup
